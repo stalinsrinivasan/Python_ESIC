@@ -9,7 +9,7 @@ header{background:#fff;border-bottom:1px solid var(--ln);padding:12px 28px;displ
 .b.p{background:var(--bl);border-color:var(--bl);color:#fff;font-weight:500}.b.p:hover{background:var(--bl2)}.b.s{padding:5px 11px;font-size:13px}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--bl);outline-offset:1px}
 main{max-width:1120px;margin:0 auto;padding:30px 28px 20px}
-.srow{display:flex;gap:12px;align-items:center;max-width:840px;margin:6px auto 22px}.srow .b.p{padding:14px 20px;border-radius:12px;white-space:nowrap}.sbox{position:relative;flex:1}.sbox svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--mut)}
+.srow{display:flex;gap:12px;align-items:center;max-width:1000px;margin:6px auto 22px}.srow .b{padding:14px 20px;border-radius:12px;white-space:nowrap}.sbox{position:relative;flex:1}.sbox svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--mut)}
 #q{width:100%;font:inherit;font-size:20px;letter-spacing:.5px;padding:15px 60px 15px 50px;border:1px solid var(--ln);border-radius:14px;background:#fff;box-shadow:0 4px 18px #2563eb12;font-variant-numeric:tabular-nums}
 #q:focus{outline:none;border-color:var(--bl);box-shadow:0 4px 22px #2563eb26}.sbox kbd{position:absolute;right:16px;top:50%;transform:translateY(-50%);border:1px solid var(--ln);border-radius:6px;padding:1px 8px;color:var(--mut);font-size:12px}
 .seg{display:flex;justify-content:center;gap:4px;margin:0 auto 6px;background:#e9eefb;border-radius:10px;padding:3px;width:max-content}
@@ -63,6 +63,17 @@ input,select{font:inherit;padding:8px 10px;border:1px solid #d3dcea;border-radiu
 .chk{display:flex;gap:16px;flex-wrap:wrap}.mbody .chk label{flex-direction:row;align-items:center;gap:6px;color:var(--ink);font-size:14px}.mbody .chk input{width:auto}
 footer{max-width:1120px;margin:0 auto;padding:10px 28px 110px;color:var(--mut);font-size:12.5px}footer .fh{font-weight:600;text-transform:uppercase;letter-spacing:.6px;font-size:11.5px;margin:0 0 8px;padding-top:14px;border-top:1px solid var(--ln)}
 footer .fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 22px}footer b{color:var(--ink);font-weight:600}footer i{font-style:italic;color:var(--wn)}
+.dti{padding:4px 8px;font-size:13px;width:100%}.fxn{font-variant-numeric:tabular-nums}
+.rp{max-width:980px;margin:0 auto}.rp .card{margin:0}
+.rbar{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--ln);margin-bottom:18px}.rtabs{display:flex;gap:26px;flex:1}
+.rtabs button{border:0;background:none;font:inherit;padding:10px 2px;cursor:pointer;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px}.rtabs button:hover{color:var(--ink)}.rtabs button.on{color:var(--bl);border-color:var(--bl);font-weight:600}.rbar .b{margin-bottom:6px}
+.rtitle{margin:0 0 2px;font-size:20px;font-weight:600}
+.rflt{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin:14px 0 16px}.rflt label{font-size:12px;gap:3px}.rflt select,.rflt input{padding:7px 10px;min-width:160px}
+.rtl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.rtile{text-align:left;background:#fff;border:1px solid var(--ln);border-radius:12px;padding:12px 16px;font:inherit;cursor:pointer;color:var(--ink);transition:.15s}.rtile:hover{border-color:#c9d8fb;background:var(--soft)}
+.rtile b{display:block;font-size:26px;font-weight:600;line-height:1.25;font-variant-numeric:tabular-nums}.rtile span{color:var(--mut);font-size:12.5px}
+.rpt th{background:#fafcff;border-bottom:1px solid var(--ln);padding:10px 16px}.rpt td{padding:10px 16px}.rpt tbody tr:last-child td{border-bottom:0}
+.rnote{color:var(--mut);font-size:12.5px;margin:10px 2px 0}
 </style></head><body>
 <header><div class="logo"><i></i><div><b>ESIC B.O.N.D.</b><small>Branch Office Navigation &amp; Diarizing System</small></div></div><span id="st"><i></i><span id="stt"></span></span>
 <button class="b s" id="bo">Open Excel</button><button class="b s" id="bi" title="Merge an edited Excel file into the diary">Import Excel</button><button class="b s" id="br">Refresh</button><button class="b s" id="bd">Download copy</button><button class="b p s" id="bs">Save</button>
@@ -104,13 +115,15 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 /* ===== ESIC B.O.N.D. =====
    Marks and stages are stored as flags (Y) or option lists. Nothing is typed by the user.
    Every action is logged in History with an automatic time stamp (shown only in View History). */
-const H=[['no','Diary No'],['fy','Diary Year'],['ip','Insurance Number'],['name','Name of the Insured Person'],['type','Certificate Type'],['cdate','Certificate Date'],['days','Certified Days'],['ben','Benefit Type'],['spell','Start of Spell Date'],['ddate','Diary Date'],['from','Certificate From Date'],['to','Certificate To Date'],['sender','Sender'],['rem','Remarks'],['ds','DS'],['g','AE-ESB-SN-TB Mark'],['req','Record Requested'],['rec','Record Received'],['f10','F10 Requested'],['f10r','F10 Received'],['f10rf','F10 Received From Date'],['f10rt','F10 Received To Date'],['inc','Incomplete'],['pay','Payment'],['obo','Other BO'],['mr','Sent to MR'],['sro','Sent to SRO'],['gap','AE-ESB-SN-TB Approved'],['hist','History (do not edit)']];
-const DK=new Set(['cdate','spell','ddate','from','to','f10rf','f10rt']);
+const H=[['no','Diary No'],['fy','Diary Year'],['ip','Insurance Number'],['name','Name of the Insured Person'],['type','Certificate Type'],['cdate','Certificate Date'],['days','Certified Days'],['ben','Benefit Type'],['spell','Start of Spell Date'],['ddate','Diary Date'],['from','Certificate From Date'],['to','Certificate To Date'],['sender','Sender'],['rem','Remarks'],['ds','DS'],['g','AE-ESB-SN-TB Mark'],['req','Record Requested'],['rec','Record Received'],['f10','F10 Requested'],['f10r','F10 Received'],['f10rf','F10 Received From Date'],['f10rt','F10 Received To Date'],['inc','Incomplete'],['pay','Payment'],['obo','Remarks Mark'],['mr','Sent to MR'],['sro','Sent to SRO'],['gap','AE-ESB-SN-TB Approved'],['hist','History (do not edit)'],['gd','AE-ESB-SN-TB Mark Date'],['reqd','Record Requested Date'],['recd','Record Received Date'],['f10d','F10 Requested Date'],['f10rd','F10 Received Date'],['f10re','F10 Received Employer Name'],['incd','Incomplete Date'],['payd','Payment Date'],['obor','Remarks Mark Text'],['obod','Remarks Mark Date'],['mrd','Sent to MR Date'],['srod','Sent to SRO Date'],['gapd','AE-ESB-SN-TB Approved Date']];
+/* stage dates: each mark or stage has its own date column (filled with today's date when marked, editable in the certificate details) */
+const DM={g:'gd',req:'reqd',rec:'recd',f10:'f10d',f10r:'f10rd',inc:'incd',pay:'payd',obo:'obod',mr:'mrd',sro:'srod',gap:'gapd'},DKEYS=Object.values(DM),HA={obo:'other bo'};
+const DK=new Set(['cdate','spell','ddate','from','to','f10rf','f10rt',...DKEYS]);
 const FL=new Set(['f10','f10r','inc','pay','obo','mr','sro']),GO=['AE','ESB','SN','TB'],SO=['IP','Employer'],LS={g:GO,gap:GO,req:SO,rec:SO};
-const STF=['g','req','rec','f10','f10r','f10rf','f10rt','inc','pay','obo','mr','sro','gap'];
-const LBL={g:'AE-ESB-SN-TB',req:'Record Requested',rec:'Record Received',f10:'F10 Requested',f10r:'F10 Received',inc:'Incomplete',pay:'Payment',obo:'Other BO',mr:'Sent to MR',sro:'Sent to SRO',gap:'AE-ESB-SN-TB Approved'};
+const STF=['g','req','rec','f10','f10r','f10rf','f10rt','f10re','inc','pay','obo','mr','sro','gap'],SNP=[...STF,...DKEYS,'obor'];
+const LBL={g:'AE-ESB-SN-TB',req:'Record Requested',rec:'Record Received',f10:'F10 Requested',f10r:'F10 Received',inc:'Incomplete',pay:'Payment',obo:'Remarks',mr:'Sent to MR',sro:'Sent to SRO',gap:'AE-ESB-SN-TB Approved'};
 const OLB={AE:'AE',ESB:'ESB',SN:'SN (Still Needs)',TB:'TB (Time Barred)',IP:'Insured Person (IP)',Employer:'Employer'};
-const MK=[['g','AE-ESB-SN-TB','Choose AE, ESB, SN and/or TB'],['inc','Incomplete','Closes all marks and stages'],['pay','Payment','Closes all marks and stages'],['req','Record Requested','From IP and/or Employer'],['rec','Record Received','From IP and/or Employer'],['f10','F10 Requested'],['f10r','F10 Received','With from and to dates'],['obo','Other BO','Closes all marks and stages']];
+const MK=[['g','AE-ESB-SN-TB','Choose AE, ESB, SN and/or TB'],['inc','Incomplete','Closes all marks and stages'],['pay','Payment','Closes all marks and stages'],['req','Record Requested','From IP and/or Employer'],['rec','Record Received','From IP and/or Employer'],['f10','F10 Requested'],['f10r','F10 Received','With from and to dates'],['obo','Remarks','Type a remark; other marks stay as they are']];
 const SG=[['mr','Sent to MR'],['sro','Sent to SRO'],['apr','AE-ESB-SN-TB Approved','Choose which options']],STK=['mr','sro','apr'];
 /* ---- old diary layout (read only, to convert old files) ---- */
 const X=[['inc','Incomplete'],['obo','Other BO']];
@@ -128,16 +141,17 @@ const LG=[['g1','ae','For AE','ae'],['g1','esbe','For ESB Eligibility','esbe'],[
 const mg=(r,f)=>{['req','rec'].forEach(k=>{if(r[k]&&!r[k+'o'])r[k+'o']='From IP'});LG.forEach(([g,o,l,key])=>{const d=f(l,key);if(!d)return;r[g]=r[g]&&r[g]>d?r[g]:d;r[g+'o']=ojoin(g,[...oset(r,g),o])})};
 /* ---- rules ---- */
 const ls=s=>String(s??'').split(/\s*[,;]\s*/).map(x=>x.trim()).filter(Boolean),jn=(a,o)=>o.filter(x=>a.includes(x)).join(', ');
-const snap=r=>{const o={};STF.forEach(k=>{if(r[k])o[k]=r[k]});return o},restore=(r,o)=>STF.forEach(k=>r[k]=o[k]||''),isFin=r=>!!(r.pay||r.obo||r.inc),hasAny=r=>STF.some(k=>r[k]),pend=r=>ls(r.g).filter(o=>!ls(r.gap).includes(o));
+const snap=r=>{const o={};SNP.forEach(k=>{if(r[k])o[k]=r[k]});return o},restore=(r,o)=>SNP.forEach(k=>r[k]=o[k]||''),isFin=r=>!!(r.pay||r.inc),hasAny=r=>STF.some(k=>r[k]),pend=r=>ls(r.g).filter(o=>!ls(r.gap).includes(o));
 /* keeps every certificate consistent with the rules:
-   Payment / Other BO / Incomplete close everything else; stages need the AE-ESB-SN-TB mark; Requested and Received exclude each other (per source); F10 Requested and F10 Received exclude each other */
-function fix(r){const fin=r.pay?'pay':r.obo?'obo':r.inc?'inc':'';
- if(fin){STF.forEach(k=>r[k]='');r[fin]='Y';return r}
+   Payment / Incomplete close everything else (the Remarks mark stays and closes nothing); stages need the AE-ESB-SN-TB mark; Requested and Received exclude each other (per source); F10 Requested and F10 Received exclude each other */
+const cln=r=>{Object.entries(DM).forEach(([k,d])=>{if(!r[k])r[d]=''});if(!r.obo)r.obor='';return r};
+function fix(r){const fin=r.pay?'pay':r.inc?'inc':'';
+ if(fin){STF.forEach(k=>{if(k!='obo')r[k]=''});r[fin]='Y';r.obo=r.obo?'Y':'';return cln(r)}
  r.g=jn(ls(r.g),GO);r.gap=jn(ls(r.gap).filter(o=>ls(r.g).includes(o)),GO);
  r.mr=r.g&&r.mr?'Y':'';r.sro=r.g&&r.sro?'Y':'';if(!r.g)r.gap='';
  const rc=ls(r.rec);r.rec=jn(rc,SO);r.req=jn(ls(r.req).filter(o=>!rc.includes(o)),SO);
- r.f10r=r.f10r?'Y':'';r.f10=r.f10&&!r.f10r?'Y':'';if(!r.f10r){r.f10rf='';r.f10rt=''}else{r.f10rf=r.f10rf||'';r.f10rt=r.f10rt||''}
- r.inc=r.pay=r.obo='';return r}
+ r.f10r=r.f10r?'Y':'';r.f10=r.f10&&!r.f10r?'Y':'';if(!r.f10r){r.f10rf='';r.f10rt='';r.f10re=''}else{r.f10rf=r.f10rf||'';r.f10rt=r.f10rt||'';r.f10re=r.f10re||''}
+ r.inc=r.pay='';r.obo=r.obo?'Y':'';return cln(r)}
 const ts=()=>{const d=new Date();return todayISO()+' '+pad(d.getHours())+':'+pad(d.getMinutes())},fts=t=>t?fmt(t.slice(0,10))+' '+t.slice(11):'\u2014';
 const push=(r,a,b)=>{r.hist=[...(r.hist||[]),{t:ts(),a,b}].slice(-150)};
 const histStr=h=>{h=(h||[]).slice();let s=JSON.stringify(h);while(s.length>32000&&h.length>1){h.shift();s=JSON.stringify(h)}return s};
@@ -145,11 +159,12 @@ function parseHist(v){const s=String(v??'').trim();if(!s)return[];try{const a=JS
 const OAL={ae:'AE',esb:'ESB',sn:'SN',tb:'TB',ip:'IP',employer:'Employer',emp:'Employer'};
 function normList(v,ok){const bad=[],out=[];ls(v).forEach(x=>{const m=OAL[x.toLowerCase()];if(m&&ok.includes(m))out.push(m);else bad.push(x)});return{v:jn(out,ok),bad}}
 const normFlag=v=>/^(y|yes)$/i.test(String(v??'').trim())?'Y':'';
-function diffText(b,a){const P=[];
+function diffText(b,a){const P=[],dt=k=>a[DM[k]]?' on '+fmt(a[DM[k]]):'';
  ['g','req','rec','f10','f10r','inc','pay','obo','mr','sro','gap'].forEach(k=>{
-  if(k=='f10r'){if(JSON.stringify([b.f10r,b.f10rf,b.f10rt])!=JSON.stringify([a.f10r,a.f10rf,a.f10rt]))P.push(a.f10r?'F10 Received'+(a.f10rf||a.f10rt?' (from '+(fmt(a.f10rf)||'-')+' to '+(fmt(a.f10rt)||'-')+')':''):'F10 Received closed');return}
+  if(k=='f10r'){if(JSON.stringify([b.f10r,b.f10rf,b.f10rt,b.f10re])!=JSON.stringify([a.f10r,a.f10rf,a.f10rt,a.f10re]))P.push(a.f10r?'F10 Received'+(a.f10rf||a.f10rt?' (from '+(fmt(a.f10rf)||'-')+' to '+(fmt(a.f10rt)||'-')+')':'')+(a.f10re?' - Employer: '+a.f10re:'')+dt(k):'F10 Received closed');return}
+  if(k=='obo'){if((b.obo||'')!=(a.obo||'')||(b.obor||'')!=(a.obor||''))P.push(a.obo?'Remarks: '+(a.obor||'marked')+dt(k):'Remarks closed');return}
   const x=b[k]||'',y=a[k]||'';if(x==y)return;
-  if(!y)P.push(LBL[k]+' closed');else P.push(FL.has(k)?LBL[k]+' marked':LBL[k]+': '+y)});
+  if(!y)P.push(LBL[k]+' closed');else P.push((FL.has(k)?LBL[k]+' marked':LBL[k]+': '+y)+dt(k))});
  return P.join('; ')}
 /* one action on one certificate; returns ok | same | closed | nog | none */
 function act(r,o){
@@ -161,27 +176,31 @@ function act(r,o){
   case'g':r.g=jn(o.mode=='add'?[...ls(r.g),...o.v]:o.v,GO);break;
   case'req':case'rec':{const x=o.k=='req'?'rec':'req',n=o.mode=='add'?[...ls(r[o.k]),...o.v]:o.v;r[o.k]=jn(n,SO);r[x]=jn(ls(r[x]).filter(s=>!n.includes(s)),SO);break}
   case'f10':r.f10='Y';r.f10r='';break;
-  case'f10r':r.f10r='Y';r.f10='';r.f10rf=o.from||'';r.f10rt=o.to||'';break;
-  case'inc':case'pay':case'obo':r[o.k]='Y';break;
+  case'f10r':r.f10r='Y';r.f10='';r.f10rf=o.from||'';r.f10rt=o.to||'';r.f10re=o.emp||'';break;
+  case'inc':case'pay':r[o.k]='Y';break;
+  case'obo':r.obo='Y';r.obor=o.text||'';break;
   case'mr':case'sro':r[o.k]='Y';break;
   case'apr':{const g=ls(r.g),v=o.v.filter(x=>g.includes(x));if(o.mode=='add'&&!v.length)return'nog';r.gap=jn(o.mode=='add'?[...ls(r.gap),...v]:v,GO);break}
  }
- fix(r);const a=snap(r);if(JSON.stringify(a)==JSON.stringify(b))return'same';
+ fix(r);const MKS=s=>JSON.stringify([...STF,'obor'].map(k=>s[k]||''));if(MKS(snap(r))==MKS(b))return'same';
+ const tk=o.k=='apr'?'gap':o.k;if(r[tk]&&((b[tk]||'')!==(r[tk]||'')||(tk=='obo'&&(b.obor||'')!==(r.obor||''))))r[DM[tk]]=todayISO();
+ const a=snap(r);
  push(r,(STK.includes(o.k)?'Stage':'Mark')+' \u2014 '+diffText(b,a),b);return'ok'}
 /* what the certificate shows as its status: [text, colour class, tooltip] */
+const rkc=r=>{if(!r.obo)return[];const t=String(r.obor||'');return[['Remarks'+(t?': '+(t.length>40?t.slice(0,40)+'\u2026':t):''),'obo',t]]};
 function chips(r){
- if(r.pay)return[['Paid','paid','Payment done: all marks and stages closed']];
- if(r.obo)return[['Other BO','obo','Redirected to another branch office']];
- if(r.inc)return[['Incomplete','inc','Incomplete: all marks and stages closed']];
+ if(r.pay)return[['Paid','paid','Payment done: all marks and stages closed'],...rkc(r)];
+ if(r.inc)return[['Incomplete','inc','Incomplete: all marks and stages closed'],...rkc(r)];
  const c=[],p=pend(r),a=ls(r.gap);
  if(p.length)c.push(['AE-ESB-SN-TB: '+p.join(', '),'rq']);
  if(r.req)c.push(['Record Requested: '+ls(r.req).join(', '),'rq']);
  if(r.rec)c.push(['Record Received: '+ls(r.rec).join(', '),'mr']);
  if(r.f10)c.push(['F10 Requested','f1']);
- if(r.f10r)c.push(['F10 Received','f1',r.f10rf||r.f10rt?'From '+(fmt(r.f10rf)||'-')+' to '+(fmt(r.f10rt)||'-'):'']);
+ if(r.f10r)c.push(['F10 Received','f1',[r.f10rf||r.f10rt?'From '+(fmt(r.f10rf)||'-')+' to '+(fmt(r.f10rt)||'-'):'',r.f10re?'Employer: '+r.f10re:''].filter(Boolean).join(' \u00b7 ')]);
  if(p.length&&r.mr)c.push(['Sent to MR','mr']);
  if(p.length&&r.sro)c.push(['Sent to SRO','sro']);
  if(a.length)c.push(['Approved: '+a.join(', '),'ap']);
+ c.push(...rkc(r));
  return c.length?c:[['Diarized','new']]}
 const stage=r=>{const c=chips(r);return[c.map(x=>x[0]).join(' + '),c[0][1]]};
 /* ---- converting an old file (dates and remarks of stages are dropped) ---- */
@@ -221,7 +240,7 @@ function toast(m,bad){const t=$('#toast');t.textContent=m;t.className=bad?'bad s
 function status(){const n=fname||(fh&&fh.name)||'';$('#stt').textContent=(n?n+' · ':'')+(dirty?(fh?'saving…':'unsaved changes'):(n||rows.length?'saved':'no file open'))+(fh&&lastSync?' · synced '+lastSync:'')+(CAN?'':' · Firefox: use Download copy');$('#st').className=dirty?'dirty':'';const need=dirty&&!fh;$('#rm').hidden=!need;if(need){$('#rmt').textContent=(pending?pending+' unsaved change'+(pending>1?'s':'')+'. ':'Unsaved data restored from the browser backup. ')+(CAN?'Not connected to an Excel file yet.':'Firefox cannot write to your Excel file; download a copy and replace your master file.');$('#rmb').textContent=CAN?'Save':'Download copy'}}
 function bytes(){const a=[H.map(h=>h[1])];rows.forEach(r=>a.push(H.map(([k])=>k=='hist'?(r.hist&&r.hist.length?histStr(r.hist):''):r[k]??'')));const ws=XLSX.utils.aoa_to_sheet(a);
  rows.forEach((r,i)=>H.forEach(([k],c)=>{if(DK.has(k)&&r[k])ws[XLSX.utils.encode_cell({r:i+1,c})]={t:'n',v:iso2ser(r[k]),z:'dd-mm-yyyy'}}));
- ws['!cols']=H.map(([k])=>({wch:k=='name'||k=='rem'?30:k=='type'?14:17}));ws['!autofilter']={ref:ws['!ref']};
+ ws['!cols']=H.map(([k])=>({wch:k=='name'||k=='rem'||k=='obor'||k=='f10re'?30:k=='type'?14:17}));ws['!autofilter']={ref:ws['!ref']};
  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Diary');return XLSX.write(wb,{bookType:'xlsx',type:'array'})}
 const lc=o=>{const m={};Object.keys(o).forEach(x=>m[x.trim().toLowerCase()]=o[x]);return m};
 function pickSheet(wb){/* choose the sheet whose header row best matches the diary columns (prefers one named Diary on a tie) */
@@ -234,10 +253,10 @@ function parseRows(buf,cv){cv=cv||{n:0,lost:[],closed:0};const wb=XLSX.read(buf,
  hdr=(XLSX.utils.sheet_to_json(s,{header:1,defval:'',range:0})[0]||[]).map(x=>String(x).trim().toLowerCase()),
  old=!hdr.includes('ae-esb-sn-tb mark')&&(hdr.includes('sent to medical referee (mr)')||hdr.includes('medical records requested')||hdr.includes('ae-esb-stillneeds-timebarred date'));cv.old=old;
  return XLSX.utils.sheet_to_json(s,{raw:true,defval:''}).map(o=>{const m=lc(o);let r;
-  if(old)r=fromOld(parseOld(m),cv);else{r={};H.forEach(([k,h])=>{r[k]=nvLoose(k,m[h.toLowerCase()])});fix(r)}
+  if(old)r=fromOld(parseOld(m),cv);else{r={};H.forEach(([k,h])=>{r[k]=nvLoose(k,m[h.toLowerCase()]??m[HA[k]||''])});fix(r)}
   if(!r.fy){const b=r.ddate||r.cdate;if(b)r.fy=fyOf(b)}r.ds=dsOf(r.ddate);return blank(r)}).filter(r=>r.ip||r.no)}
 const mig=x=>{fix(x);x.ds=dsOf(x.ddate);if(!Array.isArray(x.hist))x.hist=[];return x};
-function convModal(cv){modal('Old diary file converted',`<div class="full"><p style="margin-top:0"><b>${cv.n}</b> entries were converted to the new layout (marks and stages, without dates or remarks).</p><ul style="margin:0 0 10px 18px;padding:0;line-height:1.6"><li>Dates and remarks of the old stages were dropped.</li>${cv.lost.length?`<li><b>${cv.lost.length}</b> certificate${cv.lost.length>1?'s':''} had Sent to MR / SRO / Approved without an AE-ESB-SN-TB mark, so those stages were not carried over: Diary ${esc(cv.lost.slice(0,15).join(', '))}${cv.lost.length>15?' ...':''}.</li>`:''}${cv.closed?`<li><b>${cv.closed}</b> certificate${cv.closed>1?'s':''} marked Payment, Incomplete or Other BO had their other marks closed, as the new rules say.</li>`:''}</ul><p class="mut" style="margin:0 0 10px">Your Excel file has not been changed yet. The first change or Save rewrites it in the new layout, so download a backup of the old file first.</p><button class="b p" data-act="bkp">Download a backup of the old file</button></div>`,()=>true,'Close')}
+function convModal(cv){modal('Old diary file converted',`<div class="full"><p style="margin-top:0"><b>${cv.n}</b> entries were converted to the new layout (marks and stages, without dates or remarks).</p><ul style="margin:0 0 10px 18px;padding:0;line-height:1.6"><li>Dates and remarks of the old stages were dropped.</li>${cv.lost.length?`<li><b>${cv.lost.length}</b> certificate${cv.lost.length>1?'s':''} had Sent to MR / SRO / Approved without an AE-ESB-SN-TB mark, so those stages were not carried over: Diary ${esc(cv.lost.slice(0,15).join(', '))}${cv.lost.length>15?' ...':''}.</li>`:''}${cv.closed?`<li><b>${cv.closed}</b> certificate${cv.closed>1?'s':''} marked Payment or Incomplete had their other marks closed, as the new rules say.</li>`:''}</ul><p class="mut" style="margin:0 0 10px">Your Excel file has not been changed yet. The first change or Save rewrites it in the new layout, so download a backup of the old file first.</p><button class="b p" data-act="bkp">Download a backup of the old file</button></div>`,()=>true,'Close')}
 let base=new Map(),seenMod=0,lastSync='',lastHandle=null;
 const key=r=>r.no&&r.fy?r.fy+'|'+r.no:'u|'+[r.ip,r.type,r.cdate,r.from,r.rem].join('|'),sig=r=>JSON.stringify(H.map(([k])=>r[k])),setBase=()=>{base=new Map(rows.map(r=>[key(r),sig(r)]))},hhmm=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
 let lastBuf=null;
@@ -285,8 +304,8 @@ function render(){closePop();$('#v').innerHTML=tab=='ip'?ipHTML():pivotHTML();do
 function bar(){}
 /* ---------- certificate rows ---------- */
 const chipH=c=>`<span class="bd ${c[1]}"${c[2]?` title="${esc(c[2])}"`:''}>${esc(c[0])}</span>`;
-const row=r=>{const fin=isFin(r),sgT=fin?'Closed by Payment, Incomplete or Other BO':'Stages work only after AE-ESB-SN-TB is marked';
- return`<tr class="clk" data-act="view" data-id="${r._id}"><td><b title="Diary Year ${esc(r.fy)}">${r.no}</b></td><td>${fmt(r.ddate)}</td><td><span class="ty" title="${esc(TN[r.type]||r.type)}">${esc(r.type)}</span></td><td>${fmt(r.cdate)}</td><td>${r.days}</td><td class="stc">${chips(r).map(chipH).join('')}<span class="tg">${esc(r.ds||dsOf(r.ddate))}</span></td><td data-act="x" class="acts"><button class="b s" data-act="mk" data-id="${r._id}" ${fin?'disabled title="Closed by Payment, Incomplete or Other BO. Use View History (Undo last action) or Clear All to reopen."':''}>Mark &#9662;</button> <button class="b s" data-act="sg" data-id="${r._id}" ${r.g&&!fin?'':`disabled title="${sgT}"`}>Stage &#9662;</button> <button class="ab" data-act="hist" data-id="${r._id}">View History</button><button class="ab" data-act="clr" data-id="${r._id}" ${hasAny(r)?'':'disabled'}>Clear All</button><button class="ib" data-act="edit" data-id="${r._id}" title="Edit">&#9998;</button></td></tr>`};
+const row=r=>{const fin=isFin(r),sgT=fin?'Closed by Payment or Incomplete':'Stages work only after AE-ESB-SN-TB is marked';
+ return`<tr class="clk" data-act="view" data-id="${r._id}"><td><b title="Diary Year ${esc(r.fy)}">${r.no}</b></td><td>${fmt(r.ddate)}</td><td><span class="ty" title="${esc(TN[r.type]||r.type)}">${esc(r.type)}</span></td><td>${fmt(r.cdate)}</td><td>${r.days}</td><td class="stc">${chips(r).map(chipH).join('')}<span class="tg">${esc(r.ds||dsOf(r.ddate))}</span></td><td data-act="x" class="acts"><button class="b s" data-act="mk" data-id="${r._id}" ${fin?'disabled title="Closed by Payment or Incomplete. Use View History (Undo last action) or Clear All to reopen."':''}>Mark &#9662;</button> <button class="b s" data-act="sg" data-id="${r._id}" ${r.g&&!fin?'':`disabled title="${sgT}"`}>Stage &#9662;</button> <button class="ab" data-act="hist" data-id="${r._id}">View History</button><button class="ab" data-act="clr" data-id="${r._id}" ${hasAny(r)?'':'disabled'}>Clear All</button><button class="ib" data-act="edit" data-id="${r._id}" title="Edit">&#9998;</button></td></tr>`};
 const ini=n=>String(n).split(/\s+/).filter(w=>/^[A-Za-z]/.test(w)).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'IP';
 function ipHTML(){const t=q.trim();
  if(!t&&!rows.length)return(fname||fh)?`<div class="empty"><h2>No certificates yet</h2><p>This diary file is empty. Click <b>+ Add certificate</b> to diarize the first one.</p></div>`:`<div class="empty"><h2>Open your diary</h2><p>Click <b>Open Excel</b> and choose your diary file. You can also add certificates straight away.</p></div>`;
@@ -303,13 +322,13 @@ function ipHTML(){const t=q.trim();
  return h}
 /* ---------- certificate details, history ---------- */
 function detail(id){const r=rows.find(x=>x._id===id);if(!r)return;const fin=isFin(r),kv=(l,v,f)=>v||v===0?`<div class="kv${f?' full':''}"><span>${l}</span><b>${esc(v)}</b></div>`:'',
- T=L1=>`<table><tbody>${L1.map(([l,v])=>`<tr><td style="width:46%">${l}</td><td>${v?`<b>${esc(v)}</b>`:'<span class="mut">&ndash;</span>'}</td></tr>`).join('')}</tbody></table>`,
- f10=r.f10r?'Marked'+(r.f10rf||r.f10rt?' \u00b7 from '+(fmt(r.f10rf)||'-')+' to '+(fmt(r.f10rt)||'-'):''):'',
- mk=[['AE-ESB-SN-TB',r.g],['Incomplete',r.inc&&'Marked'],['Payment',r.pay&&'Marked'],['Record Requested',r.req],['Record Received',r.rec],['F10 Requested',r.f10&&'Marked'],['F10 Received',f10],['Other BO',r.obo&&'Marked']],
- done=!!r.g&&!pend(r).length,sg=[['Sent to MR',r.mr&&(done?'Marked (closed by approval)':'Marked')],['Sent to SRO',r.sro&&(done?'Marked (closed by approval)':'Marked')],['AE-ESB-SN-TB Approved',r.gap]];
+ T=L1=>`<table><thead><tr><th>Item</th><th>Details</th><th>Date</th></tr></thead><tbody>${L1.map(([l,v,dk])=>`<tr><td style="width:34%">${l}</td><td style="white-space:normal">${v?`<b>${esc(v)}</b>`:'<span class="mut">&ndash;</span>'}</td><td style="width:165px">${v&&dk?`<input type="date" class="dti" data-dk="${dk}" value="${esc(r[dk])}">`:''}</td></tr>`).join('')}</tbody></table>`,
+ f10=r.f10r?'Marked'+(r.f10rf||r.f10rt?' \u00b7 from '+(fmt(r.f10rf)||'-')+' to '+(fmt(r.f10rt)||'-'):'')+(r.f10re?' \u00b7 Employer: '+r.f10re:''):'',
+ mk=[['AE-ESB-SN-TB',r.g,'gd'],['Incomplete',r.inc&&'Marked','incd'],['Payment',r.pay&&'Marked','payd'],['Record Requested',r.req,'reqd'],['Record Received',r.rec,'recd'],['F10 Requested',r.f10&&'Marked','f10d'],['F10 Received',f10,'f10rd'],['Remarks',r.obo&&(r.obor||'Marked'),'obod']],
+ done=!!r.g&&!pend(r).length,sg=[['Sent to MR',r.mr&&(done?'Marked (closed by approval)':'Marked'),'mrd'],['Sent to SRO',r.sro&&(done?'Marked (closed by approval)':'Marked'),'srod'],['AE-ESB-SN-TB Approved',r.gap,'gapd']];
  modal('Diary '+r.no+'/'+r.fy+' \u00b7 '+(r.name||r.sender||r.ben),`<div class="full" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">${chips(r).map(chipH).join('')}<span class="tg" style="margin-left:0">${esc(r.ds||dsOf(r.ddate))}</span><span style="flex:1"></span><button class="b s" data-act="hist" data-id="${r._id}">View History</button><button class="b s" data-act="edit" data-id="${r._id}">Edit</button></div>
   ${kv('Insurance Number',r.ip)}${kv('Name of the Insured Person',r.name)}${kv('Diary No. / Year',r.no+' / '+r.fy)}${kv('Diary date',fmt(r.ddate))}${kv('Benefit type',r.ben)}${isFull(r)?kv('Certificate type',TN[r.type]||r.type):''}${kv('Certificate date',fmt(r.cdate))}${kv('Certified days',r.days)}${r.from?kv('Certified period',fmt(r.from)+' to '+fmt(r.to)):''}${kv('Start of spell',fmt(r.spell))}${kv('Sender',r.sender)}${kv('Remarks',r.rem,1)}
-  ${isFull(r)?`<div class="full tw"><b>Marks</b>${T(mk)}</div><div class="full tw"><b>Stages</b>${r.g&&!fin?T(sg):`<p class="mut" style="margin:4px 0 0">${fin?'Closed by Payment, Incomplete or Other BO.':'Stages are inactive until AE-ESB-SN-TB is marked.'}</p>`}</div>`:''}`,()=>true,'Close');$('#md').style.width='min(760px,96vw)'}
+  ${isFull(r)?`<div class="full tw"><b>Marks</b>${T(mk)}</div><div class="full tw"><b>Stages</b>${r.g&&!fin?T(sg):`<p class="mut" style="margin:4px 0 0">${fin?'Closed by Payment or Incomplete.':'Stages are inactive until AE-ESB-SN-TB is marked.'}</p>`}</div>`:''}`,()=>saveDates(r),'Save dates');$('#md').style.width='min(760px,96vw)'}
 function history(id){const r=rows.find(x=>x._id===id);if(!r)return;const h=(r.hist||[]).slice().reverse(),can=h.length&&h[0].b;
  modal('History \u00b7 Diary '+r.no+'/'+r.fy,`<div class="full"><div style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><span class="mut" style="flex:1">${h.length?h.length+' action'+(h.length>1?'s':'')+'. Time is recorded automatically.':'No history yet.'}</span><button class="b s" data-act="undo" data-id="${id}" ${can?'':'disabled'}>Undo last action</button></div>${h.length?`<div class="tw" style="max-height:52vh;overflow:auto"><table><thead><tr><th>When</th><th>What happened</th></tr></thead><tbody>${h.map(x=>`<tr><td>${esc(fts(x.t))}</td><td style="white-space:normal">${esc(x.a)}</td></tr>`).join('')}</tbody></table></div>`:''}</div>`,()=>true,'Close');$('#md').style.width='min(720px,96vw)'}
 /* ---------- modal ---------- */
@@ -323,8 +342,7 @@ function form(id){const r=id?rows.find(x=>x._id===id):null,bs=BEN.map(([c,n])=>`
  <label class="full" data-g="noip">Sender<input id="f_sn" placeholder="Name and office of the sender"></label>
  <label class="full" data-g="full">Certificate type<select id="f_ty">${TY.map(([c,n])=>`<option value="${c}">${c}${c==n?'':' - '+n}</option>`).join('')}</select></label><label data-g="full">Certificate date<input type="date" id="f_cd"></label><label data-g="per">Certified days<input type="number" id="f_dy" min="1"></label>
  <label data-g="per">Certified from<input type="date" id="f_fr"></label><label data-g="per">Certified to<input type="date" id="f_to"></label><label class="full" data-g="full">Start of spell date<input type="date" id="f_sd"><span id="f_hint" class="mut"></span></label>
- ${r?'':`<div class="full" data-g="full"><label style="flex-direction:row;align-items:center;gap:8px;color:var(--ink);font-size:13.5px"><input type="checkbox" id="f_ob" style="width:auto"> Other BO: certificate redirected to another branch office</label></div>`}
- <label class="full">Remarks<input id="f_rm"></label>`,()=>{
+  <label class="full">Remarks<input id="f_rm"></label>`,()=>{
    const g=i=>$('#'+i).value.trim(),b=g('f_bn'),k=gOf(b),P=b==SBX,ip=g('f_ip'),nm=g('f_nm'),fr=g('f_fr'),to=g('f_to'),no=+g('f_no'),fy=g('f_fy');
    if(!g('f_dd')||!no||!fy){toast('Fill diary date and diary no.',true);return false}
    if(rows.some(x=>x!==r&&x.no===no&&x.fy===fy)){toast('Diary No. '+no+'/'+fy+' already exists',true);return false}
@@ -336,9 +354,9 @@ function form(id){const r=id?rows.find(x=>x._id===id):null,bs=BEN.map(([c,n])=>`
      const ov=rows.find(x=>x!==r&&x.ip===ip&&x.from&&x.to&&fr<=x.to&&to>=x.from);
      if(ov&&!confirm('Overlaps Diary '+ov.no+'/'+ov.fy+' ('+fmt(ov.from)+' to '+fmt(ov.to)+'). Save anyway?'))return false}}
    const F=k=='full',d={ddate:g('f_dd'),no,fy,ben:b,rem:g('f_rm'),ip:k=='noip'?'':ip,name:k=='noip'?'':nm,sender:k=='noip'?g('f_sn'):'',type:F?$('#f_ty').value:'',cdate:F?g('f_cd'):'',from:F&&P?fr:'',to:F&&P?to:'',days:F&&P?+g('f_dy'):'',spell:F?g('f_sd'):''};
-   d.ds=dsOf(d.ddate);if(!F)STF.forEach(c=>d[c]='');
+   d.ds=dsOf(d.ddate);if(!F)SNP.forEach(c=>d[c]='');
    if(r&&!F&&hasAny(r)&&!confirm('This benefit type has no marks or stages. The marks and stages of this entry will be cleared. Continue?'))return false;
-   if(r)Object.assign(r,d);else{const ob=F&&$('#f_ob')&&$('#f_ob').checked;if(ob)d.obo='Y';d.hist=F?[{t:ts(),a:ob?'Diarized as Other BO':'Diarized',b:null}]:[];rows.push(blank(d))}
+   if(r)Object.assign(r,d);else{d.hist=F?[{t:ts(),a:'Diarized',b:null}]:[];rows.push(blank(d))}
    if(k=='noip'){tab='pv';pv.v='stage';pv.from=pv.to=''}else{q=ip;$('#q').value=ip;tab='ip'}changed();toast('Saved diary '+no+'/'+fy)});
   $('#mdel').hidden=!r;if(r)$('#mdel').onclick=()=>{if(confirm('Delete Diary '+r.no+'/'+r.fy+'? This cannot be undone.')){rows=rows.filter(x=>x._id!==r._id);sel.delete(r._id);$('#md').close();changed();toast('Deleted diary '+r.no+'/'+r.fy)}};
   const V=(i,v)=>$('#'+i).value=v??'',sds=()=>{$('#f_ds').textContent=dsOf($('#f_dd').value)};let manual=!!r,spm=!!r,noT=!!r,fyT=!!r;
@@ -370,63 +388,71 @@ function openPop(el,t){const p=$('#pop'),bulk=!!el.dataset.bulk,id=+el.dataset.i
  p.dataset.t=t;p.dataset.id=key;p.hidden=false;
  const b=el.getBoundingClientRect(),h=p.offsetHeight,w=p.offsetWidth;let top=b.bottom+6;if(top+h>innerHeight-8)top=Math.max(8,b.top-h-6);
  p.style.top=top+'px';p.style.left=Math.max(8,Math.min(b.left,innerWidth-w-8))+'px'}
-const ONE={closed:'This certificate is closed by Payment, Incomplete or Other BO. Use View History > Undo last action, or Clear All, to reopen it.',nog:'Mark AE-ESB-SN-TB first. Stages work only after it is marked.',same:'Already set.',none:'Nothing to clear.'};
+const ONE={closed:'This certificate is closed by Payment or Incomplete. Use View History > Undo last action, or Clear All, to reopen it.',nog:'Mark AE-ESB-SN-TB first. Stages work only after it is marked.',same:'Already set.',none:'Nothing to clear.'};
 function runOp(ids,o){const R=ids.map(id=>rows.find(x=>x._id===id)).filter(Boolean),c={};R.forEach(r=>{const s=act(r,o);c[s]=(c[s]||0)+1});
- const sk=[];if(c.closed)sk.push(c.closed+' closed by Payment, Incomplete or Other BO');if(c.nog)sk.push(c.nog+' without the AE-ESB-SN-TB mark');if(c.same)sk.push(c.same+' already set');if(c.none)sk.push(c.none+' with nothing to clear');
- if(c.ok){if(R.length>1)sel.clear();changed();toast(c.ok+' certificate'+(c.ok>1?'s':'')+' updated'+(sk.length?'. Skipped: '+sk.join(', ')+'.':''))}
+ const sk=[];if(c.closed)sk.push(c.closed+' closed by Payment or Incomplete');if(c.nog)sk.push(c.nog+' without the AE-ESB-SN-TB mark');if(c.same)sk.push(c.same+' already set');if(c.none)sk.push(c.none+' with nothing to clear');
+ if(c.ok){if(R.length>1)sel.clear();changed();toast(c.ok+' certificate'+(c.ok>1?'s':'')+' updated'+(o.k=='clear'?'':' (dated '+fmt(todayISO())+')')+(sk.length?'. Skipped: '+sk.join(', ')+'.':''))}
  else toast(R.length==1?ONE[Object.keys(c)[0]]:'Nothing changed. '+sk.join(', ')+'.',true)}
 const chkBox=(items,pre)=>'<div class="full chk">'+items.map(o=>`<label><input type="checkbox" data-o="c" value="${o}" ${pre.includes(o)?'checked':''}> ${OLB[o]||o}</label>`).join('')+'</div>',chkGet=()=>[...document.querySelectorAll('#mb [data-o="c"]:checked')].map(x=>x.value);
 function pick(el){const k=el.dataset.m,bulk=!!el.dataset.bulk,ids=bulk?[...sel]:[+el.dataset.id];closePop();if(!ids.length)return;
  const R=ids.map(id=>rows.find(x=>x._id===id)).filter(Boolean);if(!R.length)return;const r0=R[0],nm=bulk?R.length+' certificates':'Diary '+r0.no+'/'+r0.fy,hint=t=>`<p class="mut full" style="margin:0">${t}</p>`,
   go=v=>{runOp(ids,Object.assign({k},v))};
- if(['inc','pay','obo'].includes(k)){if(R.some(r=>hasAny(r)&&!r[k])&&!confirm(LBL[k]+' closes all other marks and stages of '+nm+'.\n\nYou can undo it from View History. Continue?'))return;go();return}
+ if(['inc','pay'].includes(k)){if(R.some(r=>hasAny(r)&&!r[k])&&!confirm(LBL[k]+' closes all other marks and stages of '+nm+'.\n\nYou can undo it from View History. Continue?'))return;go();return}
+ if(k=='obo'){modal('Remarks \u00b7 '+nm,hint('Type the remark. Other marks and stages are not affected.')+`<label class="full">Remarks<input id="fo" maxlength="300" placeholder="Enter remarks" value="${bulk?'':esc(r0.obor)}"></label>`,()=>{const t=$('#fo').value.trim();if(!t){toast('Enter the remarks',true);return false}go({text:t})},'Apply');setTimeout(()=>{const x=$('#fo');if(x)x.focus()},60);return}
  if(['f10','mr','sro'].includes(k)){go();return}
- if(k=='f10r'){modal('F10 Received \u00b7 '+nm,hint('Dates are optional. These are the dates the Form 10 covers.')+`<label>From date<input type="date" id="ff" value="${bulk?'':esc(r0.f10rf)}"></label><label>To date<input type="date" id="ft" value="${bulk?'':esc(r0.f10rt)}"></label>`,()=>{const a=$('#ff').value,b=$('#ft').value;if(a&&b&&b<a){toast('"To" date is before "From" date',true);return false}go({from:a,to:b})},'Apply');return}
+ if(k=='f10r'){modal('F10 Received \u00b7 '+nm,hint('Dates and employer name are optional. The dates are the period the Form 10 covers.')+`<label>From date<input type="date" id="ff" value="${bulk?'':esc(r0.f10rf)}"></label><label>To date<input type="date" id="ft" value="${bulk?'':esc(r0.f10rt)}"></label><label class="full">Employer name<input id="fe" maxlength="150" placeholder="Name of the employer" value="${bulk?'':esc(r0.f10re)}"></label>`,()=>{const a=$('#ff').value,b=$('#ft').value;if(a&&b&&b<a){toast('"To" date is before "From" date',true);return false}go({from:a,to:b,emp:$('#fe').value.trim()})},'Apply');return}
  const T={g:['AE-ESB-SN-TB',GO],req:['Record Requested',SO],rec:['Record Received',SO],apr:['AE-ESB-SN-TB Approved',bulk?GO:ls(r0.g)]}[k],pre=bulk?[]:ls(k=='apr'?r0.gap:r0[k]),mode=bulk?'add':'set';
  modal(T[0]+' \u00b7 '+nm,hint(bulk?'The ticked options are added to each selected certificate.'+(k=='apr'?' Options that a certificate does not have marked are skipped.':''):k=='apr'?'Tick the options that are approved.':'Tick what applies. Unticking everything removes the mark.')+chkBox(T[1],pre),()=>{const v=chkGet();
   if(bulk&&!v.length){toast('Tick at least one option',true);return false}
   if(k=='g'&&!bulk&&!v.length&&(r0.mr||r0.sro||r0.gap)&&!confirm('Removing the AE-ESB-SN-TB mark also clears its stages. Continue?'))return false;
   go({v,mode})},'Apply')}
 /* ---------- reports: stage-wise pending (stage-date range) and monthly summary; each downloads as Excel with an IP-wise sheet ---------- */
-let pv={v:'stage',ben:'',from:'',to:'',dm:null,df:'',dt:'',sm:null},lastM=()=>rows.map(r=>mo(r.ddate)).filter(m=>m!='(none)').sort().pop()||todayISO().slice(0,7),pvL=[],pvM=null;
+let pv={open:{},v:'stage',ben:'',from:'',to:'',dm:null,df:'',dt:'',sm:null},lastM=()=>rows.map(r=>mo(r.ddate)).filter(m=>m!='(none)').sort().pop()||todayISO().slice(0,7),pvL=[],pvM=null;
 const mo=s=>s?s.slice(0,7):'(none)',ml=m=>m=='(none)'?'(no date)':['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m.slice(5,7)-1]+' '+m.slice(0,4);
 const ageD=d=>d?Math.max(0,Math.round((Date.parse(todayISO())-Date.parse(d))/864e5)):0,PVT=new Set(['All received','All payments done','Not yet paid','All entries']);
 function pivotHTML(){pvL=[];
   if(!rows.length)return'<div class="empty"><h2>Nothing to report yet</h2><p>Open your diary file first.</p></div>';
   const A=rows.filter(r=>!pv.ben||r.ben==pv.ben),F=A.filter(isFull),cell=(L,t,f,d,nx)=>{if(!L.length)return'<td class="pvn mut">&ndash;</td>';pvL.push({t,L,d,nx});return`<td class="pvn" data-act="pvd" data-i="${pvL.length-1}">${f?f(L):L.length}</td>`},bn=pv.ben||'All benefit types';
-  let head,tb=[],body=[],ft='',title,sub,nm,gh='Report Stage';
+  let head,tb=[],body=[],ft='',title,sub,nm,gh='Report Stage',tl=[];
   if(pv.v=='daily'){if(pv.dm===null&&!pv.df&&!pv.dt)pv.dm=lastM();
    const lo=pv.dm?pv.dm+'-01':pv.df||'0000-00-00',hi=pv.dm?pv.dm+'-31':pv.dt||'9999-99-99',TC=TY.map(t=>t[0]),tc=r=>TC.includes(r.type)?r.type:'Others',D=A.filter(r=>r.ddate&&r.ddate>=lo&&r.ddate<=hi),days=[...new Set(D.map(r=>r.ddate))].sort(),
     cols=[...TC.map(t=>r=>isFull(r)&&tc(r)==t),r=>!isFull(r)],lab=[...TC,'Letters / Other Benefits'];
-   head=['Date',...TC,'Letters / Other Benefits','Total'];title='Daily certificate summary';nm='ESIC_Daily_Summary_';gh='Date \u00b7 Group';
+   head=['Date',...TC,'Letters / Other Benefits','Total'];title='Datewise certificate summary';nm='ESIC_Datewise_Summary_';gh='Date \u00b7 Group';tl=[['Entries',D],['Certificates',D.filter(isFull)],['Letters / Other Benefits',D.filter(r=>!isFull(r))],['Days with entries',null,days.length]];
    sub=(pv.dm?ml(pv.dm):'Diary date '+(pv.df?fmt(pv.df):'any')+' to '+(pv.dt?fmt(pv.dt):'any'))+' \u00b7 Benefit: '+bn;
    days.forEach(d=>{const L=D.filter(r=>r.ddate==d);tb.push(`<tr><td><b>${fmt(d)}</b></td>${cols.map((f,i)=>cell(L.filter(f),fmt(d)+' \u00b7 '+lab[i])).join('')}${cell(L,fmt(d)+' \u00b7 All',null,null,1)}</tr>`);body.push([fmt(d),...cols.map(f=>L.filter(f).length),L.length])});
    ft=`<tr class="pvt"><td><b>Total</b></td>${cols.map((f,i)=>cell(D.filter(f),'Total \u00b7 '+lab[i],null,null,1)).join('')}${cell(D,'Total \u00b7 All',null,null,1)}</tr>`;body.push(['Total',...cols.map(f=>D.filter(f).length),D.length])}
   else if(pv.v=='ds'){if(pv.sm===null)pv.sm=lastM();
    head=['DS folder','Diary dates','Certificates','Letters / Other Benefits','Total'];title='DS folder summary';nm='ESIC_DS_Folders_';gh='DS folder \u00b7 Group';sub=(pv.sm?ml(pv.sm):'All months')+' \u00b7 Benefit: '+bn;
-   const D=A.filter(r=>r.ddate&&(!pv.sm||r.ddate.slice(0,7)==pv.sm)),cs=D.filter(isFull),lt=D.filter(r=>!isFull(r));
+   const D=A.filter(r=>r.ddate&&(!pv.sm||r.ddate.slice(0,7)==pv.sm)),cs=D.filter(isFull),lt=D.filter(r=>!isFull(r));tl=[['Entries',D],['Certificates',cs],['Letters / Other Benefits',lt]];
    ['1 to 7','8 to 14','15 to 21','22 to 28','29 to 31'].forEach((g,i)=>{const n='DS-'+(i+1),L=D.filter(r=>dsOf(r.ddate)==n),c=L.filter(isFull),o=L.filter(r=>!isFull(r));
     tb.push(`<tr><td><b>${n}</b></td><td class="pvn mut">${g}</td>${cell(c,n+' \u00b7 Certificates')}${cell(o,n+' \u00b7 Letters / Other Benefits')}${cell(L,n+' \u00b7 All',null,null,1)}</tr>`);body.push([n,g,c.length,o.length,L.length])});
    ft=`<tr class="pvt"><td><b>Total</b></td><td></td>${cell(cs,'All DS \u00b7 Certificates',null,null,1)}${cell(lt,'All DS \u00b7 Letters / Other Benefits',null,null,1)}${cell(D,'All DS',null,null,1)}</tr>`;body.push(['Total','',cs.length,lt.length,D.length])}
-   else{head=['Current status','Entries'];title='Current status report';nm='ESIC_Current_Status_';sub='Counts as on '+fmt(todayISO())+' \u00b7 Benefit: '+bn;
-    const R=[],add=(l,x,s2,sep)=>R.push([l,x,s2,sep]),grp=(l,f,opts)=>{add(l,F.filter(r=>f(r).length));opts.forEach(o=>add(l+' \u00b7 '+o,F.filter(r=>f(r).includes(o)),1))};
+   else{head=['Current status','Entries'];title='Current status report';nm='ESIC_Current_Status_';sub='Counts as on '+fmt(todayISO())+' \u00b7 Benefit: '+bn;tl=[['Certificates',F],['Diarized only (nothing marked)',F.filter(r=>!hasAny(r))],['Waiting for payment',F.filter(r=>!r.pay)],['Paid',F.filter(r=>r.pay)]];
+    const R=[],add=(l,x,s2,sep,g)=>R.push([l,x,s2,sep,g]),grp=(l,f,opts)=>{add(l,F.filter(r=>f(r).length),0,0,1);opts.forEach(o=>add(l+' \u00b7 '+o,F.filter(r=>f(r).includes(o)),l))};
     add('Diarized (nothing marked)',F.filter(r=>!hasAny(r)));
     grp('AE-ESB-SN-TB marked (not yet approved)',pend,GO);grp('Record Requested',r=>ls(r.req),SO);grp('Record Received',r=>ls(r.rec),SO);
     add('F10 Requested',F.filter(r=>r.f10));add('F10 Received',F.filter(r=>r.f10r));add('Sent to MR',F.filter(r=>r.mr));add('Sent to SRO',F.filter(r=>r.sro));
     grp('AE-ESB-SN-TB Approved',r=>ls(r.gap),GO);
-    add('Incomplete',F.filter(r=>r.inc),0,1);add('Payment done',F.filter(r=>r.pay));add('Other BO',F.filter(r=>r.obo));
-    add('Waiting for payment (all)',F.filter(r=>!r.pay&&!r.obo),0,1);add('Letters and Others',A.filter(r=>!isFull(r)));
-    R.forEach(([s,Ls,s2,sep])=>{tb.push(`<tr${sep?' class="pvs"':''}><td${s2?' class="mut" style="padding-left:26px"':''}>${s2?'&#8627; '+esc(s.split(' \u00b7 ').pop()):'<b>'+esc(s)+'</b>'}</td>${cell(Ls,s)}</tr>`);body.push([s,Ls.length])})}
+    add('Incomplete',F.filter(r=>r.inc),0,1);add('Payment done',F.filter(r=>r.pay));add('Remarks marked',F.filter(r=>r.obo));
+    add('Waiting for payment (all)',F.filter(r=>!r.pay),0,1);add('Letters and Others',A.filter(r=>!isFull(r)));
+    R.forEach(([s,Ls,s2,sep,g])=>{const h=cell(Ls,s);body.push([s,Ls.length]);if(s2&&!pv.open[s2])return;
+     tb.push(`<tr${sep?' class="pvs"':''}><td${s2?' class="mut" style="padding-left:26px"':g?` data-act="pvg" data-g="${esc(s)}" style="cursor:pointer"`:''}>${s2?'&#8627; '+esc(s.split(' \u00b7 ').pop()):g?`<b>${esc(s)}</b> <span class="mut">${pv.open[s]?'&#9662;':'&#9656;'}</span>`:'<b>'+esc(s)+'</b>'}</td>${h}</tr>`)})}
   pvM={head,body,title,sub,nm,gh};
-  const bens=[...new Set(rows.map(r=>r.ben).filter(Boolean))].sort(),st=pv.v=='stage',V=[['stage','Current status'],['daily','Daily summary'],['ds','DS folders']],
-   mset=[...new Set([...rows.map(r=>mo(r.ddate)).filter(m=>m!='(none)'),pv.dm,pv.sm].filter(Boolean))].sort().reverse(),LB='<label style="flex-direction:row;align-items:center;gap:6px">',
-   li=(t,k)=>`${LB}${t}<input type="date" data-pv="${k}" value="${pv[k]||''}"></label>`,
-   msel=(k,z)=>`${LB}Month<select data-pv="${k}"><option value="">${z}</option>${mset.map(m=>`<option value="${m}" ${m==pv[k]?'selected':''}>${ml(m)}</option>`).join('')}</select></label>`,
-   ctl=st?'':pv.v=='daily'?msel('dm','(use dates)')+li('or from','df')+li('to','dt'):pv.v=='ds'?msel('sm','All months'):'';
-  return`<div class="card"><div class="ch pvh"><div class="seg" style="margin:0">${V.map(([k,l])=>`<button data-act="pvk" data-k="${k}" class="${pv.v==k?'on':''}">${l}</button>`).join('')}</div><span style="flex:1"></span>${ctl}
-  <select data-pv="ben"><option value="">All benefit types</option>${bens.map(b=>`<option ${b==pv.ben?'selected':''}>${esc(b)}</option>`).join('')}</select><button class="b s" data-act="pvx">Download Excel</button></div>
-  <div class="tw"><table><thead><tr>${head.map((h,i)=>`<th${i?' class="pvn"':''}>${esc(h)}</th>`).join('')}</tr></thead><tbody>${tb.join('')||`<tr><td colspan="${head.length}" class="mut">No entries for this selection.</td></tr>`}</tbody><tfoot>${ft}</tfoot></table></div></div>
-  <p class="mut" style="text-align:center">${st?'Each row shows how many certificates are in that position today. One certificate can appear in more than one row. Payment, Incomplete and Other BO close everything else. ':pv.v=='daily'?'Counted by diary date. Days with no entries are not shown. ':pv.v=='ds'?'DS-1 is diary dates 1 to 7, DS-2 is 8 to 14, DS-3 is 15 to 21, DS-4 is 22 to 28 and DS-5 is 29 to 31. ':''}Click any number to see the entries. Click an entry to open it.</p>`}
+  const bens=[...new Set(rows.map(r=>r.ben).filter(Boolean))].sort(),st=pv.v=='stage',V=[['stage','Current status'],['daily','Datewise Summary'],['ds','DS folders']],
+   mset=[...new Set([...rows.map(r=>mo(r.ddate)).filter(m=>m!='(none)'),pv.dm,pv.sm].filter(Boolean))].sort().reverse(),
+   fld=(t,h)=>`<label>${t}${h}</label>`,
+   li=(t,k)=>fld(t,`<input type="date" data-pv="${k}" value="${pv[k]||''}">`),
+   msel=(k,z)=>fld('Month',`<select data-pv="${k}"><option value="">${z}</option>${mset.map(m=>`<option value="${m}" ${m==pv[k]?'selected':''}>${ml(m)}</option>`).join('')}</select>`),
+   ctl=st?'':pv.v=='daily'?msel('dm','Use dates instead')+li('From date','df')+li('To date','dt'):pv.v=='ds'?msel('sm','All months'):'',
+   bsel=fld('Benefit type',`<select data-pv="ben"><option value="">All benefit types</option>${bens.map(b=>`<option ${b==pv.ben?'selected':''}>${esc(b)}</option>`).join('')}</select>`),
+   tiles=tl.map(([l,L,n])=>{if(L&&L.length){pvL.push({t:l,L,d:null,nx:1});return`<button class="rtile" data-act="pvd" data-i="${pvL.length-1}"><b>${L.length}</b><span>${esc(l)}</span></button>`}return`<div class="rtile" style="cursor:default"><b>${L?0:n}</b><span>${esc(l)}</span></div>`}).join(''),
+   note=st?'Each row shows how many certificates are in that position today. Rows with an arrow open to show their options when you click the name. One certificate can appear in more than one row. Payment and Incomplete close everything else.':pv.v=='daily'?'Counted by diary date. Days with no entries are not shown.':pv.v=='ds'?'DS-1 is diary dates 1 to 7, DS-2 is 8 to 14, DS-3 is 15 to 21, DS-4 is 22 to 28 and DS-5 is 29 to 31.':'';
+  return`<div class="rp"><div class="rbar"><div class="rtabs">${V.map(([k,l])=>`<button data-act="pvk" data-k="${k}" class="${pv.v==k?'on':''}">${l}</button>`).join('')}</div><button class="b s" data-act="pvx">Download Excel</button></div>
+  <h2 class="rtitle">${esc(pvM.title)}</h2><div class="mut">${esc(pvM.sub)}</div>
+  <div class="rflt">${ctl}${bsel}${pv.v=='daily'?'<button class="b s" data-act="fx" style="margin-left:auto" title="List and export certificates by the date of a stage">Filter &amp; Export by stage</button>':''}</div>
+  <div class="rtl">${tiles}</div>
+  <div class="card"><div class="tw"><table class="rpt"><thead><tr>${head.map((h,i)=>`<th${i?' class="pvn"':''}>${esc(h)}</th>`).join('')}</tr></thead><tbody>${tb.join('')||`<tr><td colspan="${head.length}" class="mut" style="text-align:center;padding:28px">No entries for this selection. Try another month, date range or benefit type.</td></tr>`}</tbody><tfoot>${ft}</tfoot></table></div></div>
+  <p class="rnote">${note} Click any number to see the entries, then click an entry to open it.</p></div>`}
 function pvDrill(x){const k=r=>r.fy+String(r.no).padStart(7,'0'),L=x.L.slice().sort(x.d?(a,b)=>(x.d(a)||'').localeCompare(x.d(b)||'')||k(a).localeCompare(k(b)):(a,b)=>k(a).localeCompare(k(b)));
   modal(x.t+' ('+L.length+')',`<div class="full tw" style="max-height:60vh;overflow:auto"><table><thead><tr><th>Diary</th><th>Insurance No.</th><th>Name / Sender</th><th>Type</th><th>Status</th><th>${x.d?'Since':'Diary date'}</th>${x.d?'<th>Days</th>':''}<th>Remarks</th></tr></thead><tbody>${L.slice(0,300).map(r=>{const d=x.d?x.d(r):r.ddate,a=x.d?ageD(d):0;return`<tr class="clk" ${r.ip?`data-act="go" data-ip="${esc(r.ip)}"`:`data-act="edit" data-id="${r._id}"`}><td><b>${r.no}</b>/${esc(r.fy)}</td><td>${esc(r.ip)}</td><td>${esc(r.name||r.sender)}</td><td>${esc(isFull(r)?r.type:r.ben)}</td><td>${isFull(r)?stage(r)[0]:'-'}</td><td>${fmt(d)}</td>${x.d?`<td class="${a>60?'a2':a>30?'a1':''}">${a}</td>`:''}<td class="ell" style="max-width:220px" title="${esc(r.rem)}">${esc(r.rem)}</td></tr>`}).join('')}</tbody></table>${L.length>300?'<p class="mut">Showing the first 300 entries.</p>':''}</div>`,()=>true,'Close');$('#md').style.width='min(980px,96vw)'}
 const pvSort=x=>{const k=r=>r.fy+String(r.no).padStart(7,'0');return x.L.slice().sort(x.d?(a,b)=>(x.d(a)||'').localeCompare(x.d(b)||'')||k(a).localeCompare(k(b)):(a,b)=>k(a).localeCompare(k(b)))};
@@ -437,6 +463,40 @@ function xl(m){if(!m)return;const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_
   const w2=XLSX.utils.aoa_to_sheet(A2);A2.forEach((a,i)=>{if(i)[2,6].forEach(c=>{if(a[c])w2[XLSX.utils.encode_cell({r:i,c})]={t:'n',v:iso2ser(a[c]),z:'dd-mm-yyyy'}})});
   w2['!cols']=[26,10,12,16,30,14,14,8,26,40].map(wch=>({wch}));w2['!autofilter']={ref:w2['!ref']};XLSX.utils.book_append_sheet(wb,w2,'IP-wise');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})]));a.download=m.nm+todayISO()+'.xlsx';a.click()}
+/* ---------- stage dates: edit from the certificate details ---------- */
+function saveDates(r){const ch=[];
+ for(const i of document.querySelectorAll('#mb [data-dk]')){const k=i.dataset.dk,v=i.value;if(v===(r[k]||''))continue;
+  if(!v){toast('A date cannot be left blank. Pick a date.',true);return false}ch.push([k,v])}
+ if(!ch.length)return true;
+ const b=snap(r),nm=Object.fromEntries(Object.entries(DM).map(([m,d])=>[d,LBL[m]]));
+ ch.forEach(([k,v])=>r[k]=v);
+ push(r,'Date changed \u2014 '+ch.map(([k,v])=>nm[k]+': '+(fmt(b[k])||'not set')+' to '+fmt(v)).join('; '),b);
+ changed();toast('Date'+(ch.length>1?'s':'')+' updated');return true}
+/* ---------- list and export by stage date ---------- */
+const FXS=[['g','AE-ESB-SN-TB'],['req','Record Requested'],['rec','Record Received'],['f10','F10 Requested'],['f10r','F10 Received'],['inc','Incomplete'],['pay','Payment'],['obo','Remarks'],['mr','Sent to MR'],['sro','Sent to SRO'],['gap','AE-ESB-SN-TB Approved']],FXL=Object.fromEntries(FXS);
+let fxS={from:'',to:'',keys:[]},fxL=[];
+function fxDet(r,k){if(k=='f10r')return[r.f10rf||r.f10rt?'From '+(fmt(r.f10rf)||'-')+' to '+(fmt(r.f10rt)||'-'):'',r.f10re?'Employer: '+r.f10re:''].filter(Boolean).join(' \u00b7 ');if(k=='obo')return r.obor||'';return['g','req','rec','gap'].includes(k)?String(r[k]||''):''}
+function fxCalc(){const ks=fxS.keys.length?fxS.keys:FXS.map(x=>x[0]),out=[],nk=r=>r.fy+String(r.no).padStart(7,'0'),rg=!!(fxS.from||fxS.to);
+ rows.forEach(r=>{if(!isFull(r))return;ks.forEach(k=>{if(!r[k])return;const d=r[DM[k]]||'';if(rg&&(!d||(fxS.from&&d<fxS.from)||(fxS.to&&d>fxS.to)))return;out.push({r,k,d})})});
+ return out.sort((a,b)=>a.d.localeCompare(b.d)||nk(a.r).localeCompare(nk(b.r))||FXS.findIndex(x=>x[0]==a.k)-FXS.findIndex(x=>x[0]==b.k))}
+function fxOpen(){
+ modal('List and export by stage date',`<label>From date<input type="date" id="fx_f" value="${esc(fxS.from)}"></label><label>To date<input type="date" id="fx_t" value="${esc(fxS.to)}"></label>
+ <div class="full"><div class="mut" style="margin-bottom:6px">Stages: tick one or more (none ticked means all stages). From and To are matched with the date of each ticked stage. Leave a date empty for no limit.</div><div class="chk">${FXS.map(([k,l])=>`<label><input type="checkbox" data-fx="${k}" ${fxS.keys.includes(k)?'checked':''}> ${l}</label>`).join('')}</div></div>
+ <div class="full" id="fx_r"></div>`,()=>{if(!fxL.length){toast('Nothing to export for this selection',true);return false}fxExport();toast('Excel file downloaded');return false},'Export to Excel');
+ $('#md').style.width='min(1000px,96vw)';
+ const draw=()=>{const f=$('#fx_f').value,t=$('#fx_t').value;fxS={from:f,to:t,keys:[...document.querySelectorAll('#mb [data-fx]:checked')].map(x=>x.dataset.fx)};
+  if(f&&t&&t<f){fxL=[];$('#fx_r').innerHTML='<p style="color:#c0392b;margin:4px 0">"To" date is before "From" date.</p>';return}
+  fxL=fxCalc();const nc=new Set(fxL.map(x=>x.r._id)).size;
+  $('#fx_r').innerHTML=`<p class="mut" style="margin:4px 0 8px"><b>${fxL.length}</b> entr${fxL.length==1?'y':'ies'} &middot; <b>${nc}</b> certificate${nc==1?'':'s'}${f||t?'. Entries with no stage date are left out while a date is entered.':'.'} One certificate appears once for each matching stage.</p>`+
+  (fxL.length?`<div class="tw" style="max-height:44vh;overflow:auto"><table><thead><tr><th>Stage</th><th>Stage date</th><th>Diary</th><th>Insurance No.</th><th>Name</th><th>Type</th><th>Details</th></tr></thead><tbody>${fxL.slice(0,200).map(({r,k,d})=>`<tr class="clk" data-act="go" data-ip="${esc(r.ip)}"><td>${esc(FXL[k])}</td><td class="fxn">${fmt(d)||'&ndash;'}</td><td><b>${r.no}</b>/${esc(r.fy)}</td><td>${esc(r.ip)}</td><td>${esc(r.name)}</td><td>${esc(r.type)}</td><td class="ell" style="max-width:260px" title="${esc(fxDet(r,k))}">${esc(fxDet(r,k))}</td></tr>`).join('')}</tbody></table></div>${fxL.length>200?'<p class="mut">Showing the first 200 entries. The Excel file has all of them.</p>':''}`:'');};
+ $('#mb').oninput=draw;draw()}
+function fxExport(){const A=[['Stage','Stage Date','Details','Diary No.','Diary Year','Diary Date','Insurance Number','Name of the Insured Person','Certificate Type','Benefit Type','Certificate Date','Days','Current Stage','Remarks']];
+ fxL.forEach(({r,k,d})=>A.push([FXL[k],d,fxDet(r,k),r.no,r.fy,r.ddate,r.ip,r.name,r.type,r.ben,r.cdate,r.days,stage(r)[0],r.rem]));
+ const ws=XLSX.utils.aoa_to_sheet(A);A.forEach((a,i)=>{if(i)[1,5,10].forEach(c=>{if(a[c])ws[XLSX.utils.encode_cell({r:i,c})]={t:'n',v:iso2ser(a[c]),z:'dd-mm-yyyy'}})});
+ ws['!cols']=[26,12,40,10,10,12,16,30,14,14,14,8,30,40].map(wch=>({wch}));ws['!autofilter']={ref:ws['!ref']};
+ const s2=XLSX.utils.aoa_to_sheet([['Selection'],['From date',fxS.from?fmt(fxS.from):'No limit'],['To date',fxS.to?fmt(fxS.to):'No limit'],['Stages',fxS.keys.length?fxS.keys.map(k=>FXL[k]).join(', '):'All stages'],['Entries',fxL.length],['Certificates',new Set(fxL.map(x=>x.r._id)).size],['Exported on',fmt(todayISO())]]);s2['!cols']=[{wch:16},{wch:60}];
+ const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Diarized Papers');XLSX.utils.book_append_sheet(wb,s2,'Selection');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})]));a.download='ESIC_Diarized_By_Stage_'+todayISO()+'.xlsx';a.click()}
 /* ---------- import / merge an edited Excel (strict: template headings, order and data rules) ---------- */
 const TYC=new Set(TY.map(t=>t[0])),realD=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
 function parseStrict(buf){const wb=XLSX.read(buf,{type:'array'}),s=pickSheet(wb),A=XLSX.utils.sheet_to_json(s,{header:1,raw:true,defval:''});
@@ -445,7 +505,7 @@ function parseStrict(buf){const wb=XLSX.read(buf,{type:'array'}),s=pickSheet(wb)
   if(hr.some(x=>/^sent to medical referee/i.test(x)))return{fatal:'This file is in the old diary layout. Use Open Excel to open it (it is converted automatically), Save, and then download a fresh copy to edit.'};
   if(n<14)return{fatal:'The sheet has only '+n+' column headings. The template has at least 14 (Diary No ... Remarks). Download a copy from the dashboard and edit only the data rows.'};
   if(n>H.length)return{fatal:'The sheet has extra columns after "'+H[H.length-1][1]+'". Columns cannot be added.'};
-  for(let i=0;i<n;i++)if(hr[i].toLowerCase()!==H[i][1].toLowerCase())return{fatal:'Column '+(i+1)+' heading is "'+hr[i]+'" but the template expects "'+H[i][1]+'". Columns cannot be renamed, moved or removed; edit only the data.'+(/^(payment amount|form 10 received remarks)$/i.test(hr[i])?' This column has been removed from the template; delete it from the Excel file.':'')};
+  for(let i=0;i<n;i++)if(hr[i].toLowerCase()!==H[i][1].toLowerCase()&&hr[i].toLowerCase()!==(HA[H[i][0]]||''))return{fatal:'Column '+(i+1)+' heading is "'+hr[i]+'" but the template expects "'+H[i][1]+'". Columns cannot be renamed, moved or removed; edit only the data.'+(/^(payment amount|form 10 received remarks)$/i.test(hr[i])?' This column has been removed from the template; delete it from the Excel file.':'')};
   const keys=H.slice(0,n).map(h=>h[0]),res=[],seen=new Map();
   for(let i=1;i<A.length;i++){const row=A[i];if(row.every(v=>String(v).trim()===''))continue;
    const errs=[],warns=[],r={};
@@ -486,7 +546,7 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest('#pop')&&!t
  if(a=='sel'){el.checked?sel.add(id):sel.delete(id);bar()}
  else if(a=='selall'){el.closest('table').querySelectorAll('[data-act=sel]').forEach(c=>{c.checked=el.checked;el.checked?sel.add(+c.dataset.id):sel.delete(+c.dataset.id)});bar()}
  else if(a=='selx'){sel.clear();render()}
- else if(a=='add')form();else if(a=='edit')form(id);else if(a=='view')detail(id);
+ else if(a=='add')form();else if(a=='fx')fxOpen();else if(a=='edit')form(id);else if(a=='view')detail(id);
  else if(a=='mk'||a=='sg')openPop(el,a);else if(a=='pi')pick(el);
  else if(a=='hist')history(id);
  else if(a=='undo'){const r=rows.find(x=>x._id===id),l=r&&r.hist&&r.hist[r.hist.length-1];if(!l||!l.b){toast('Nothing to undo',true);return}restore(r,l.b);r.hist=r.hist.slice(0,-1);changed();history(id);toast('Last action undone')}
@@ -494,7 +554,7 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest('#pop')&&!t
  else if(a=='clrb'){if(sel.size&&confirm('Clear All marks and stages of '+sel.size+' selected certificate'+(sel.size>1?'s':'')+'?\n\nYou can undo it for each certificate from its View History.'))runOp([...sel],{k:'clear'})}
  else if(a=='bkp'){if(lastBuf){const x=document.createElement('a');x.href=URL.createObjectURL(new Blob([lastBuf]));x.download='ESIC_Diary_OLD_backup_'+todayISO()+'.xlsx';x.click()}}
  else if(a=='go'){if($('#md').open)$('#md').close();q=el.dataset.ip;$('#q').value=q;tab='ip';sel.clear();render();scrollTo(0,0)}
- else if(a=='pvd')pvDrill(pvL[+el.dataset.i]);else if(a=='pvk'){pv.v=el.dataset.k;render()}else if(a=='pvx')xl(pvM);else if(a=='tab'){tab=el.dataset.t;render()}});
+ else if(a=='pvd')pvDrill(pvL[+el.dataset.i]);else if(a=='pvk'){pv.v=el.dataset.k;render()}else if(a=='pvg'){pv.open[el.dataset.g]=!pv.open[el.dataset.g];render()}else if(a=='pvx')xl(pvM);else if(a=='tab'){tab=el.dataset.t;render()}});
 addEventListener('resize',closePop);addEventListener('scroll',closePop,true);
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.pv;if(!k)return;pv[k]=e.target.value;if(k=='dm'&&pv.dm)pv.df=pv.dt='';if((k=='df'||k=='dt')&&e.target.value)pv.dm='';render()});
 $('#bi').onclick=()=>$('#fm').click();$('#fm').onchange=async e=>{const f=e.target.files[0];if(f)importXlsx(await f.arrayBuffer());e.target.value=''};
